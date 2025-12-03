@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космическая Галактика</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a1a;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            margin-bottom: 50px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px rgba(255, 0, 255, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8); }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+            color: #aaa;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: #000;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.9);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 100px 0;
+        }
+        
+        .feature-card {
+            background: rgba(20, 20, 40, 0.7);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(255, 0, 255, 0.5);
+            box-shadow: 0 15px 30px rgba(255, 0, 255, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #ffff00, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .feature-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #00ffff;
+        }
+        
+        .galaxy-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 100px;
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+            font-size: 1rem;
+            color: #888;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .social-icon {
+            color: #00ffff;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            color: #ff00ff;
+            transform: scale(1.3) rotate(10deg);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            nav ul { flex-direction: column; gap: 10px; }
+            .hero { padding: 50px 0; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Контейнер для галактики -->
+    <div class="galaxy-container" id="galaxy"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">GALAXY<span style="color:#ff00ff">.</span>X</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#features">Возможности</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="hero" id="home">
+            <h1>Исследуй Космические Пространства</h1>
+            <p class="subtitle">Добро пожаловать в удивительный мир интерактивной галактики. Наблюдайте за движением звёзд, взаимодействуйте с частицами и погрузитесь в космическую атмосферу будущего.</p>
+            <a href="#features" class="cta-button">НАЧАТЬ ПУТЕШЕСТВИЕ</a>
+        </section>
+        
+        <section class="features" id="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3 class="feature-title">Динамическая Галактика</h3>
+                <p>Реалистичная симуляция звёздного неба с тысячами интерактивных частиц, которые реагируют на ваши действия.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-meteor"></i>
+                </div>
+                <h3 class="feature-title">Эффекты Частиц</h3>
+                <p>Уникальная система частиц, создающая впечатляющие визуальные эффекты при взаимодействии.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="feature-title">Интерактивность</h3>
+                <p>Кликните в любом месте экрана, чтобы создать взрыв звёздной пыли или притянуть частицы к курсору.</p>
+            </div>
+        </section>
+        
+        <footer id="contact">
+            <p>© 2023 GALAXY.X | Интерактивный космический опыт</p>
+            <p>Наведите курсор на звёзды и кликайте для создания эффектов</p>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Создание галактики и частиц
+        const galaxy = document.getElementById('galaxy');
+        const particles = [];
+        const planets = [];
+        
+        // Создание звёздного фона
+        function createStars() {
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.classList.add('particle');
+                
+                const size = Math.random() * 3;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const duration = 2 + Math.random() * 10;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${x}vw`;
+                star.style.top = `${y}vh`;
+                star.style.animation = `twinkle ${duration}s infinite alternate`;
+                star.style.opacity = 0.5 + Math.random() * 0.5;
+                
+                galaxy.appendChild(star);
+            }
+        }
+        
+        // Создание планет
+        function createPlanets() {
+            const colors = [
+                'radial-gradient(circle, #ffaa00, #ff5500)',
+                'radial-gradient(circle, #00aaff, #0055ff)',
+                'radial-gradient(circle, #aa00ff, #5500ff)',
+                'radial-gradient(circle, #00ffaa, #00aa55)'
+            ];
+            
+            for (let i = 0; i < 4; i++) {
+                const planet = document.createElement('div');
+                planet.classList.add('planet');
+                
+                const size = 80 + Math.random() * 120;
+                const x = 10 + Math.random() * 80;
+                const y = 10 + Math.random() * 80;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                planet.style.width = `${size}px`;
+                planet.style.height = `${size}px`;
+                planet.style.left = `${x}vw`;
+                planet.style.top = `${y}vh`;
+                planet.style.background = color;
+                planet.style.opacity = 0.7;
+                
+                galaxy.appendChild(planet);
+                planets.push({
+                    element: planet,
+                    x, y, size,
+                    speedX: (Math.random() - 0.5) * 0.1,
+                    speedY: (Math.random() - 0.5) * 0.1
+                });
+            }
+        }
+        
+        // Создание интерактивных частиц
+        function createParticles(count) {
+            for (let i = 0; i < count; i++) {
+                createParticle();
+            }
+        }
+        
+        function createParticle(x = null, y = null) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = 2 + Math.random() * 6;
+            const posX = x !== null ? x : Math.random() * 100;
+            const posY = y !== null ? y : Math.random() * 100;
+            
+            // Случайный цвет частицы
+            const hue = Math.floor(Math.random() * 360);
+            const color = `hsl(${hue}, 100%, 70%)`;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${posX}vw`;
+            particle.style.top = `${posY}vh`;
+            particle.style.background = color;
+            particle.style.boxShadow = `0 0 ${size*2}px ${size}px ${color}`;
+            particle.style.opacity = 0.8;
+            
+            galaxy.appendChild(particle);
+            
+            particles.push({
+                element: particle,
+                x: posX,
+                y: posY,
+                size,
+                color,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+                life: 100 + Math.random() * 200,
+                maxLife: 100 + Math.random() * 200
+            });
+        }
+        
+        // Анимация частиц
+        function animateParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.life--;
+                
+                // Отскок от границ
+                if (p.x <= 0 || p.x >= 100) p.speedX *= -1;
+                if (p.y <= 0 || p.y >= 100) p.speedY *= -1;
+                
+                // Применяем позицию
+                p.element.style.left = `${p.x}vw`;
+                p.element.style.top = `${p.y}vh`;
+                
+                // Эффект угасания
+                p.element.style.opacity = p.life / p.maxLife * 0.8;
+                
+                // Удаление "мёртвых" частиц
+                if (p.life <= 0) {
+                    p.element.remove();
+                    particles.splice(i, 1);
+                }
+            }
+            
+            // Анимация планет
+            planets.forEach(planet => {
+                planet.x += planet.speedX;
+                planet.y += planet.speedY;
+                
+                if (planet.x <= 0 || planet.x >= 100) planet.speedX *= -1;
+                if (planet.y <= 0 || planet.y >= 100) planet.speedY *= -1;
+                
+                planet.element.style.left = `${planet.x}vw`;
+                planet.element.style.top = `${planet.y}vh`;
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        
+        // Эффект при клике
+        function createExplosion(x, y) {
+            const particlesCount = 50 + Math.floor(Math.random() * 100);
+            
+            for (let i = 0; i < particlesCount; i++) {
+                setTimeout(() => {
+                    createParticle(
+                        (x / window.innerWidth) * 100,
+                        (y / window.innerHeight) * 100
+                    );
+                    
+                    // Задаём случайное направление для взрыва
+                    const lastParticle = particles[particles.length - 1];
+                    const angle = Math.random() * Math.PI * 2;
+                    const power = 2 + Math.random() * 5;
+                    
+                    lastParticle.speedX = Math.cos(angle) * power;
+                    lastParticle.speedY = Math.sin(angle) * power;
+                    lastParticle.life = 30 + Math.random() * 50;
+                }, i * 5);
+            }
+        }
+        
+        // Притяжение частиц к курсору
+        let mouseX = 0, mouseY = 0;
+        let isMouseDown = false;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 100;
+            mouseY = (e.clientY / window.innerHeight) * 100;
+            
+            // Создаём след из частиц при зажатой кнопке мыши
+            if (isMouseDown && Math.random() > 0.7) {
+                createParticle(mouseX, mouseY);
+            }
+        });
+        
+        document.addEventListener('mousedown', () => {
+            isMouseDown = true;
+        });
+        
+        document.addEventListener('mouseup', () => {
+            isMouseDown = false;
+        });
+        
+        // Клик для создания взрыва
+        document.addEventListener('click', (e) => {
+            createExplosion(e.clientX, e.clientY);
+            
+            // Создаём волну притяжения
+            particles.forEach(p => {
+                const dx = mouseX - p.x;
+                const dy = mouseY - p.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 30) {
+                    p.speedX += dx * 0.05;
+                    p.speedY += dy * 0.05;
+                }
+            });
+        });
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Создаём анимацию пульсации для CTA кнопки
+        const ctaButton = document.querySelector('.cta-button');
+        setInterval(() => {
+            ctaButton.style.transform = `scale(${1 + Math.sin(Date.now() / 1000) * 0.05})`;
+        }, 50);
+        
+        // Инициализация
+        function init() {
+            createStars();
+            createPlanets();
+            createParticles(150);
+            animateParticles();
+            
+            // Добавляем CSS анимацию для мерцания звёзд
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes twinkle {
+                    0% { opacity: 0.3; }
+                    100% { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Запуск при полной загрузке страницы
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
